@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Expert soccer predictions powered by AI and statistical analysis. Get accurate match predictions for 900+ leagues worldwide!">
+    <title>Dexter Predictions - AI-Powered Soccer Predictions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #2a2f4a;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00C853;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "⚽";
+            font-size: 32px;
+        }
+
+        .download-btn {
+            background: #00C853;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 200, 83, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #00C853 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #888;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #00C853;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #1a1f3a;
+            color: #fff;
+            border: 2px solid #00C853;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 200, 83, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #1a1f3a;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #0a0e27;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #2a2f4a;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #00C853;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #00C853;
+        }
+
+        .feature-card p {
+            color: #888;
+            line-height: 1.8;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: #1a1f3a;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #2a2f4a;
+            text-align: center;
+        }
+
+        .pricing-card.featured {
+            border-color: #00C853;
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #00C853;
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 20px;
+            color: #888;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            color: #888;
+            list-style: none;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00C853;
+            font-weight: bold;
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 80px 0;
+            background: #1a1f3a;
+            text-align: center;
+        }
+
+        .download-options {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .download-option {
+            background: #0a0e27;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #2a2f4a;
+            min-width: 250px;
+        }
+
+        .download-option h3 {
+            color: #00C853;
+            margin-bottom: 15px;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: #fff;
+            margin: 20px auto;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0e27;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #2a2f4a;
+            color: #888;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #00C853;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Dexter Predictions</div>
+                <a href="#download" class="download-btn">Download Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Expert Soccer Predictions<br>Powered by AI</h1>
+            <p>Get accurate match predictions combining advanced AI with statistical analysis. 900+ leagues worldwide, 9 prediction types, unlimited insights.</p>
+            <div class="download-buttons">
+                <a href="#" class="btn btn-primary">🍎 Download for iOS</a>
+                <a href="#android-download" class="btn btn-primary">🤖 Download APK (Android)</a>
+                <a href="https://goal-predictor-138.preview.emergentagent.com" class="btn btn-secondary">🌐 Try Web Version</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Dexter Predictions?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Dual AI Engine</h3>
+                    <p>Get both statistical analysis AND AI-powered predictions for every match. See confidence scores and detailed reasoning.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>9 Prediction Types</h3>
+                    <p>Match Winner, Correct Score, Over/Under, BTTS, Double Chance, Corners, Bookings, First 10 Min, and Combos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Coverage</h3>
+                    <p>Access predictions for 900+ leagues worldwide. From Premier League to local tournaments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>League Leaders</h3>
+                    <p>Track current league leaders across all major competitions. Premium feature for serious fans.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Affordable Premium</h3>
+                    <p>Just $3/month for unlimited predictions. Cancel anytime. No hidden fees or surprises.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is encrypted and secure. No personal information sold. GDPR compliant.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>3 predictions per day</li>
+                        <li>All 9 prediction types</li>
+                        <li>Statistical analysis</li>
+                        <li>Major leagues access</li>
+                        <li>Match fixtures</li>
+                    </ul>
+                    <a href="#download" class="btn btn-secondary">Get Started Free</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Premium ⭐</h3>
+                    <div class="price">$3<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>Unlimited predictions daily</li>
+                        <li>All 9 prediction types</li>
+                        <li>AI + Statistical analysis</li>
+                        <li>ALL league leaders</li>
+                        <li>Priority support</li>
+                        <li>Advanced statistics</li>
+                        <li>No ads</li>
+                    </ul>
+                    <a href="#download" class="btn btn-primary">Upgrade to Premium</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download-section">
+        <div class="container">
+            <h2 class="section-title">Download Dexter Predictions</h2>
+            <p style="color: #888; font-size: 18px; margin-bottom: 20px;">Available on iOS, Android, and Web</p>
+            
+            <div class="download-options">
+                <div class="download-option">
+                    <h3>🍎 iOS App Store</h3>
+                    <p style="color: #888; margin-bottom: 20px;">Coming Soon</p>
+                    <a href="#" class="btn btn-secondary">Download iOS</a>
+                </div>
+                
+                <div class="download-option" id="android-download">
+                    <h3>🤖 Android APK</h3>
+                    <p style="color: #888; margin-bottom: 20px;">Direct Download Available</p>
+                    <a href="#build-instructions" class="btn btn-primary">Get Android APK</a>
+                    <p style="color: #666; font-size: 12px; margin-top: 15px;">⚠️ Enable "Install from Unknown Sources" in settings</p>
+                </div>
+                
+                <div class="download-option">
+                    <h3>🌐 Web Version</h3>
+                    <p style="color: #888; margin-bottom: 20px;">Works on any device</p>
+                    <a href="https://goal-predictor-138.preview.emergentagent.com" class="btn btn-primary" target="_blank">Open Web App</a>
+                </div>
+            </div>
+
+            <div id="build-instructions" style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto; text-align: left;">
+                <h3 style="color: #00C853; margin-bottom: 20px;">📱 How to Install Android APK:</h3>
+                <ol style="color: #888; line-height: 2; padding-left: 20px;">
+                    <li>Download the APK file using the button above</li>
+                    <li>Open your Android device Settings</li>
+                    <li>Go to Security → Enable "Install from Unknown Sources"</li>
+                    <li>Open the downloaded APK file</li>
+                    <li>Tap "Install" and follow the prompts</li>
+                    <li>Launch Dexter Predictions and start predicting!</li>
+                </ol>
+            </div>
+
+            <div style="margin-top: 60px; padding: 30px; background: #0a0e27; border-radius: 16px; border: 1px solid #2a2f4a;">
+                <h3 style="color: #00C853; margin-bottom: 15px;">✨ Beta Testing</h3>
+                <p style="color: #888;">Want early access to new features? Join our beta testing program! Get the latest builds before public release.</p>
+                <a href="mailto:beta@dexterpredictions.com" class="btn btn-secondary" style="margin-top: 20px; display: inline-flex;">Join Beta Program</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="../store-assets/privacy-policy.md">Privacy Policy</a>
+                <a href="../store-assets/terms-of-service.md">Terms of Service</a>
+                <a href="mailto:support@dexterpredictions.com">Support</a>
+                <a href="mailto:hello@dexterpredictions.com">Contact</a>
+            </div>
+            <p>&copy; 2025 Dexter Predictions. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 14px;">Predictions are for informational and entertainment purposes only.</p>
+        </div>
+    </footer>
+</body>
+</html>
