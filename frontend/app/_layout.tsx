@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { useEffect } from 'react';
 import { useRouter, Slot } from 'expo-router';
 import { useAuthStore } from '../src/store/authStore';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 
 export default function RootLayout() {
   const router = useRouter();
@@ -14,7 +14,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (!isLoading) {
       if (token) {
-        router.replace('/tabs');
+        router.replace('/(tabs)/home');
       } else {
         router.replace('/auth/login');
       }

@@ -1,16 +1,9 @@
-import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import HomeScreen from './home';
-import PredictionsScreen from './predictions';
-import LeaguesScreen from './leagues';
-import ProfileScreen from './profile';
-
-const Tab = createBottomTabNavigator();
 
 export default function TabsLayout() {
   return (
-    <Tab.Navigator
+    <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
@@ -25,9 +18,8 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: '#888',
       }}
     >
-      <Tab.Screen
+      <Tabs.Screen
         name="home"
-        component={HomeScreen}
         options={{
           tabBarLabel: 'Home',
           tabBarIcon: ({ color, size }) => (
@@ -35,9 +27,8 @@ export default function TabsLayout() {
           ),
         }}
       />
-      <Tab.Screen
+      <Tabs.Screen
         name="predictions"
-        component={PredictionsScreen}
         options={{
           tabBarLabel: 'Predictions',
           tabBarIcon: ({ color, size }) => (
@@ -45,9 +36,8 @@ export default function TabsLayout() {
           ),
         }}
       />
-      <Tab.Screen
+      <Tabs.Screen
         name="leagues"
-        component={LeaguesScreen}
         options={{
           tabBarLabel: 'Leagues',
           tabBarIcon: ({ color, size }) => (
@@ -55,9 +45,8 @@ export default function TabsLayout() {
           ),
         }}
       />
-      <Tab.Screen
+      <Tabs.Screen
         name="profile"
-        component={ProfileScreen}
         options={{
           tabBarLabel: 'Profile',
           tabBarIcon: ({ color, size }) => (
@@ -65,6 +54,6 @@ export default function TabsLayout() {
           ),
         }}
       />
-    </Tab.Navigator>
+    </Tabs>
   );
 }
